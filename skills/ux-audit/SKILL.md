@@ -1,47 +1,69 @@
 ---
 name: ux-audit
 description: >-
-  Audits any web or mobile application (a single screen, a feature flow, or the
-  whole system) for UI/UX flaws, semantic contradictions, over-engineered or
-  redundant architecture, unnecessary setup steps, visual craft problems, and
-  interaction bugs—proposing bold cuts, simplifications, and best-practice
-  redesigns. Use whenever the user asks to review UI/UX, audit a screen/feature
-  or whole system, spot semantic or architectural flaws, remove bloat/redundancy,
-  or redesign a product to be cleaner and easier to use.
+  Audits any web, desktop, or mobile application (a single screen, a feature
+  flow, or the whole system) for UI/UX flaws, semantic contradictions,
+  over-engineered or redundant architecture, unnecessary setup steps, visual
+  craft problems, accessibility gaps, and interaction bugs—proposing decisive
+  cuts, simplifications, fixes, and best-practice redesigns, and automatically
+  escalating architectural or platform-primitive root causes to
+  `architecture-audit`. Use whenever the user asks to review UI/UX, audit a
+  screen/feature or whole system, spot semantic or architectural flaws, remove
+  bloat/redundancy, or redesign a product to be cleaner and easier to use.
 ---
 
-# UI/UX, System Architecture & Semantic Audit
+# UI/UX, Information Architecture & Semantic Audit
 
 Use this skill to critique **a single component/screen**, **a user flow**, or
 **an entire application** with the rigor of a Founder-minded Principal Product
 Architect and Staff Product Designer—identifying what to **cut**, **merge**,
-**simplify**, and **redesign** with implementation-ready best-practice specs.
+**simplify**, **redesign**, **fix**, or **escalate to architectural root-cause
+redesign**.
 
 ## Operating Modes
 
 Choose the mode that matches the user's request:
 - **Targeted Audit (single screen, component, or screenshot):** Inspect the
   rendered visual(s) and surrounding flow directly through the protocol below.
-- **System / Feature Audit (multi-page or full product):** Avoid confirmation
-  bias from having written the code. Spawn **blind critic subagent(s)** (zero
-  access to source code, data schemas, or backend logic) that inspect the live
-  running application via live browser, simulator/device, or screenshots across
-  **first-run/empty** and **populated/active** states, interact with every
-  element, and report back.
-  **Mandatory Full-Surface Coverage:** A full-system audit is NEVER complete if
-  it only inspects one view or admin panel. You MUST audit **every user-facing
-  surface end-to-end**:
-  1. **Internal / Admin / Operator surfaces** (dashboards, workspaces,
-     lists/queues, detail views, creation flows, settings, account/admin
-     controls, activity/audit logs)
-  2. **External / End-User surfaces** (public web pages, native mobile screens,
-     embedded views, modals/sheets, self-service portals, authenticated vs
-     anonymous states, across **desktop and mobile form factors**)
-  3. **Async & Outbound touchpoints** (emails, push/in-app notifications,
-     generated or printable documents, empty/offline/error states)
-  4. **Host & OS / Platform integrations** (embedded modules, extensions, deep
-     links, native OS/platform conventions, and design-system or theme
-     inheritance)
+  Keep the report compact (omit multi-screen Blueprint and Roadmap sections when
+  there are only a handful of local findings).
+- **System / Feature Audit (multi-page or full product):** Run in two disciplined
+  phases so code familiarity never excuses bad UX, and UX findings never stop at
+  cosmetic band-aids:
+  - **Phase 1 — Blind Critic:** Spawn **blind critic subagent(s)** explicitly
+    forbidden from reading source code, data schemas, configs, or backend logic.
+    They inspect the live running application via browser, simulator/device, or
+    screenshots across **first-run/empty**, **populated/active**,
+    **loading/error**, and **harsh conditions** (slow/offline network,
+    mid-action reload/navigation, narrow mobile viewports, large dynamic text),
+    interact with every control, and report raw observed friction. *(Fallback:
+    if subagents or a live runtime are unavailable, inspect rendered visuals/DOM
+    artifacts strictly before reading code and state that constraint in Audit
+    Coverage.)*
+  - **Mandatory Full-Surface Coverage & Honest Accounting:** A full-system audit
+    is NEVER complete if it only inspects one view or admin panel. Audit **every
+    reachable user-facing surface end-to-end**:
+    1. **Internal / Admin / Operator surfaces** (dashboards, workspaces,
+       lists/queues, detail views, creation flows, settings, account/admin
+       controls, activity/audit logs)
+    2. **External / End-User surfaces** (public web pages, native mobile/desktop
+       screens, embedded views, modals/sheets, self-service portals,
+       authenticated vs. anonymous states, across **desktop and mobile form
+       factors**)
+    3. **Async & Outbound touchpoints** (emails, push/in-app/lock-screen
+       notifications, generated or printable documents, empty/offline/error
+       states)
+    4. **Host & OS / Platform integrations** (embedded modules, extensions,
+       widgets, deep links, native OS/platform conventions, and design-system or
+       theme inheritance)
+    Never guess or hallucinate surfaces you could not inspect; record every
+    unreachable surface in **Audit Coverage** with the exact blocker.
+  - **Phase 2 — Domain Reconcile & Architectural Escalation (Coordinator):**
+    Before finalizing recommendations, (a) reconcile bold cuts against genuine
+    business, legal/compliance, or power-user constraints—distinguishing true
+    bloat (`CUT`) from mandatory capabilities misplaced in the primary flow
+    (`SIMPLIFY` / progressive disclosure)—and (b) run the **Architectural
+    Escalation Gate** (Step 4) on every finding.
 
 ## Core Principles
 
@@ -55,20 +77,25 @@ Choose the mode that matches the user's request:
    clarity and minimum effort, would this exist at all?"* Prefer cutting bloat,
    merging duplicate concepts into one canonical home, or automating behavior
    over polishing unnecessary complexity.
-3. **Decisive single recommendation.** Never hedge with wishy-washy menus of
+3. **User content before app chrome.** What the user opened the app to see or
+   resolve (due items, live records, primary work) comes before what the app
+   wants to promote (setup checklists, announcements, tips). Onboarding should
+   be concise, auto-verified from real state, and disappear once completed—never
+   a permanent detour page.
+4. **Decisive single recommendation.** Never hedge with wishy-washy menus of
    options ("you could either keep X, rename Y, or remove Z"). Commit to **one
-   opinionated, best-practice recommendation** (`CUT`, `MERGE`, `SIMPLIFY`, or
-   `REDESIGN`) backed by clear UX and architectural reasoning. Mention a brief
-   tradeoff only when a cut removes a genuinely niche capability.
-4. **Judge rendered reality, never code.** Always evaluate actual visual output
+   opinionated, best-practice recommendation** (`CUT`, `MERGE`, `SIMPLIFY`,
+   `REDESIGN`, `FIX`, or `ESCALATE → architecture-audit`) backed by clear UX and
+   architectural reasoning. Mention a 1-line tradeoff only when a bold `CUT`
+   removes a genuinely niche capability.
+5. **Judge rendered reality, never code.** Always evaluate actual visual output
    across viewports and states—never infer UX quality from source code, markup,
    or successful network responses.
-5. **Zero polite filler.** Never pad with praise ("looks clean", "works well").
-   Actively hunt for friction, contradictions, bloat, dead ends, visual slop,
-   and weak defaults.
-6. **Category-leader craft bar.** Benchmark every flow against the host
-   platform's native conventions and top-tier modern software (e.g., Linear,
-   Stripe, Notion, Apple) for clarity, restraint, and minimal steps.
+6. **Zero polite filler & category-leader craft bar.** Never pad with praise
+   ("looks clean", "works well"). Actively hunt for friction, contradictions,
+   bloat, dead ends, visual slop, and weak defaults—benchmarking against native
+   host conventions and top-tier modern software (e.g., Linear, Stripe, Notion,
+   Apple).
 
 ---
 
@@ -83,12 +110,12 @@ State in 1–2 lines:
 ### Step 2 — First-Impression Visual Audit (3-Second Scan)
 Inspect the rendered visual *before* reading fine print:
 - **Attention & hierarchy:** Does visual weight guide the eye immediately to
-  the primary metric, decision, or action—or do secondary labels, chrome, or
-  alerts steal focus?
+  the primary content, decision, or single primary action—or do secondary
+  labels, onboarding banners, chrome, or alerts steal focus?
 - **Layout & visual craft:** Are space, alignment, containment, typography,
-  contrast, touch/pointer ergonomics, and viewport/safe-area bounds
-  disciplined—free of clipping, awkward overflow, unnecessary chrome, or visual
-  clutter?
+  contrast, touch/pointer ergonomics (≥44px touch targets, dynamic text), and
+  viewport/safe-area bounds disciplined—free of clipping, awkward overflow,
+  unnecessary chrome, or visual clutter?
 - **Visual honesty & native fit:** Do tones, weights, icons, and styling
   truthfully communicate meaning and harmonize seamlessly with the host
   platform's visual language?
@@ -101,10 +128,9 @@ Evaluate every screen, flow, and cross-screen relationship across all five:
    - Are navigation, screens, and sections organized around how the user thinks,
      with **one canonical source of truth** per concept?
    - Identify duplicated controls, competing filters, redundant summaries,
-     middleman/wrapper screens, dead-end detours, or over-engineered layers that
-     complicate life for the majority of users—recommend **CUTTING**,
-     **MERGING**, or **SIMPLIFYING** them rather than patching around structural
-     bloat.
+     middleman/wrapper screens (e.g., dedicated setup detour pages), dead-end
+     detours, or over-engineered layers—recommend **CUTTING**, **MERGING**, or
+     **SIMPLIFYING** them rather than patching around structural bloat.
    - Verify end-to-end completeness: every summary item, queue row, or status
      indicator should lead cleanly to inspection and resolution.
 
@@ -117,68 +143,119 @@ Evaluate every screen, flow, and cross-screen relationship across all five:
      sensible, editable starter defaults—without facing blank canvases,
      technical syntax, or unnecessary configuration gates?
 
-3. **Interaction Design, Affordance & Component Fitness**
-   - Does every control fit the nature and cardinality of the choice—making
-     meaningful tradeoffs easy to compare, matching input and interaction
-     ergonomics (pointer, keyboard, or touch/gestures) to the underlying data
-     type and platform, and matching feedback weight to the action's
-     significance?
-   - Whenever a complex UI primitive (data visualization, rich/structured
-     authoring, dataset filtering/searching, selecting existing entities,
-     transient feedback) looks homemade, brittle, or non-standard, replace it
-     with the host design system's canonical pattern or a proven standard
-     library.
+3. **Interaction Design, Affordance, Recovery & Accessibility**
+   - Does every control fit the nature and cardinality of the choice, match
+     input/interaction ergonomics (pointer, keyboard, or touch/gestures), and
+     match feedback weight to the action's significance?
+   - **Reversible actions & always-open escape hatches:** Do edits/deletions give
+     clear in-place confirmation with immediate **Undo** (without pushing users
+     to another screen)? Do close/cancel controls (`✕`, Back) remain responsive
+     even when hardware, network, or background jobs stall?
+   - **Accessibility & canonical patterns:** Check keyboard navigation, focus
+     management, screen-reader/VoiceOver labels on icon-only controls, contrast,
+     and non-color meaning cues. Replace brittle homemade UI primitives with the
+     host design system's canonical pattern (verified against its docs/manifest
+     when available) or a proven standard library.
 
 4. **Cognitive Load, Scannability & Progressive Disclosure**
    - Can lists, tables, feeds, and histories be scanned in seconds—showing only
-     decision-critical signals up front and revealing full details, diffs, or
-     advanced controls on demand?
-   - Does the interface stay cleanly scoped to the active mode or state, hiding
-     inactive sub-configurations and stale artifacts so they never confuse users
-     or pollute records?
+     decision-critical signals up front (without truncating critical facts like
+     times, amounts, or codes) and placing advanced controls in **one clearly
+     named home**?
+   - Does the interface stay cleanly scoped to the active mode/item—hiding
+     irrelevant actions and inactive sub-configurations—and handle **loading**,
+     **empty** (with one clear next step), **error** (plain cause + Retry), and
+     **extreme data** (0, 1, 100+ items, long strings) gracefully?
 
 5. **Semantic Integrity & Cross-Surface Consistency**
-   - **Conceptual accuracy:** Do headings, labels, navigation items, phrasing,
-     and groupings accurately match their contents and stay consistent across
-     sibling screens—free of internal/developer jargon or misplaced actions?
+   - **Conceptual accuracy & plain language:** Do headings, labels, navigation
+     items, and groupings use **one name per concept** in the user's voice
+     (never internal/developer jargon) across all screens and locales?
    - **State honesty:** Do visual semantics (colors, tones, badges, banners,
-     button hierarchy, icons, status claims) truthfully reflect actual system
-     state, priority, and user risk?
-   - **End-to-end coherence:** Do settings and promises made on administrative
+     button hierarchy, icons) truthfully reflect actual system state, priority,
+     and risk? Reserve destructive/danger tones strictly for loss or deletion,
+     not reversible toggles.
+   - **End-to-end coherence & privacy:** Do settings and promises on admin
      screens match actual behavior on external/end-user surfaces, async
-     messages, and interactive flows (responsiveness, persistence, latency,
-     accessibility, and edge cases)?
+     messages, widgets, and lock-screen notifications (including masking locked
+     or sensitive data)?
+
+### Step 4 — Architectural Escalation Gate (UX → Architecture Bridge)
+
+**Never prescribe a UI band-aid for an architectural or platform-primitive root
+cause** (no "add a prettier spinner", no "add a 'don't close this screen'
+warning", no "polish the copy-paste wizard"). Before writing recommendations,
+check every finding against these **6 Architectural Smell Triggers**:
+
+1. **FOUC, flicker, blank flash, or slow spinner** on an embedded, storefront,
+   or extension surface *(suspect runtime fetch or script injection instead of
+   host-native rendering/metafield/SSR or unbatched critical path)*.
+2. **Manual setup/copy-paste snippets, external redirect detours, or non-native
+   chrome imitating the host** *(suspect missing host-platform native primitive:
+   theme block, platform function, UI extension, flow trigger, OS intent/widget,
+   or native dialog)*.
+3. **Cross-surface state drift, stale views, or manual "Refresh/Sync" buttons**
+   *(suspect split source of truth, dual writers, or missing invalidation)*.
+4. **Lost progress, infinite spinner, duplicate submissions, or resurrected
+   deleted items** under reload, screen exit, kill, offline, or rapid clicks
+   *(suspect view-owned async tasks instead of durable queue/workflow,
+   non-atomic writes, or missing idempotency)*.
+5. **Client-side bypassable rules, missing permission checks, or sensitive data
+   leaking onto secondary surfaces** *(suspect wrong enforcement layer or
+   fragmented auth/privacy gates)*.
+6. **Hostile-environment breakage** *(host theme CSS bleed, `rem` root scaling
+   break, OS notification/background limits)*.
+
+**Escalation rule:**
+- **With codebase access:** Automatically load and run **`architecture-audit`**
+  in *Symptom-Driven Escalation* mode, passing the tripped findings as the
+  Symptom Brief *(if `architecture-audit` is not installed, run a white-box code
+  trace + live host-platform docs lookup directly)*. Replace naive UI fixes with
+  the structural/platform-native spec and merge into **one unified Fix
+  Roadmap** (placing architectural unlocks in **Wave 1** before UI polish).
+- **Without codebase access (screenshots/live UI only):** Keep the finding, tag
+  it `[Suspected Architecture/Platform Root Cause]`, state the suspected
+  mechanism, refuse UI band-aids, and instruct the user to run
+  `architecture-audit` with repository access.
 
 ---
 
 ## Output Format
 
-Organize the report into:
-1. **System Architecture & Simplification Blueprint** *(required for multi-screen
-   or system audits)*:
-   - **Cut / Remove:** Screens, sections, controls, or setup steps to delete
-     completely (with concise rationale + brief tradeoff only if niche).
-   - **Merge / Consolidate:** Duplicate or fragmented concepts to collapse into
-     a single canonical source of truth.
-   - **Simplify:** Cumbersome flows, setup steps, or complex configurations to
-     reduce into a cleaner mental model.
-   - **Target IA (Before → After):** Concise map showing the cleaner structure.
-2. **Cross-Screen / Systemic Issues** (semantic contradictions, visual-language
-   drift, cross-surface gaps)
-3. **Per-Screen Findings** (brief Job + 3-Second Scan, then itemized issues)
-4. **Prioritized Fix Roadmap** (top 3–5 highest-leverage waves to execute first)
+- **Targeted Audit (single screen/component):** Output **Scope & Job**,
+  **3-Second Scan**, and **Itemized Findings** (ordered by severity).
+- **System / Feature Audit (multi-screen or full product):** Organize into:
+  1. **Audit Coverage** (`Surface` | `Audited / Blocked` | `States & Viewports Tested / Reason if Blocked`)
+  2. **System Architecture & Simplification Blueprint**:
+     - **Architecture / Platform Escalations:** UX symptoms upgraded to
+       root-cause structural or native-platform moves (via `architecture-audit`).
+     - **Cut / Remove:** Screens, sections, controls, or setup steps to delete.
+     - **Merge / Consolidate:** Duplicate or fragmented concepts to collapse.
+     - **Simplify:** Cumbersome flows or configurations to reduce.
+     - **Target IA (Before → After):** Concise map showing the cleaner structure.
+  3. **Cross-Screen / Systemic Issues**
+  4. **Per-Screen Findings** (brief Job + 3-Second Scan, then itemized issues)
+  5. **Unified Prioritized Fix Roadmap** (Wave 1: Structural / Platform-Native
+     Unlocks → Wave 2: IA & Workflow Cuts/Simplifications → Wave 3: Visual
+     Craft, Copy & Accessibility)
 
 Every finding MUST follow this exact structure:
 - **Severity:** `P0 Broken` | `P1 Architecture / UX Friction` | `P2 Craft / Copy`
-- **Action:** `CUT` | `MERGE` | `SIMPLIFY` | `REDESIGN`
-- **Lens:** Which lens caught it
+- **Action:** `CUT` | `MERGE` | `SIMPLIFY` | `REDESIGN` | `FIX` *(broken
+  runtime, layout, or a11y defects only—never use `FIX` to patch structural
+  bloat)* | `ESCALATE → architecture-audit` *(upgraded in-place when codebase is
+  accessible)*
+- **Location / State / Viewport:** Exact screen/route/surface, state
+  (empty/populated/loading/error/offline), and viewport/platform
+- **Lens:** Which lens (or Escalation Trigger) caught it
 - **What's wrong:** Exact UI element and concrete symptom observed
 - **Why it hurts the user:** Measurable cognitive, trust, or workflow cost
-- **Best-practice redesign (one decisive recommendation):** Concrete,
+- **Best-practice recommendation (one decisive spec):** Concrete,
   implementation-ready solution — never a hedged list of alternatives —
   specifying:
-  (a) what to cut/merge/simplify or the exact canonical UI pattern/library class to use,
+  (a) what to cut/merge/simplify/fix or the exact canonical UI pattern/library
+      class (or upgraded architectural primitive when escalated),
   (b) the target layout, IA & visual hierarchy,
-  (c) default values/behavior (if applicable), and
+  (c) default values, edge-state, and Undo/recovery behavior (if applicable),
   (d) the interaction flow (what happens on click/change/save), plus a 1-line
       tradeoff only if a bold `CUT` removes a niche capability.
