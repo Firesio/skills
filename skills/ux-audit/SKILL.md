@@ -25,21 +25,23 @@ Choose the mode that matches the user's request:
 - **System / Feature Audit (multi-page or full product):** Avoid confirmation
   bias from having written the code. Spawn **blind critic subagent(s)** (zero
   access to source code, data schemas, or backend logic) that inspect the live
-  running application via browser/screenshots across **first-run/empty** and
-  **populated/active** states, interact with every element, and report back.
+  running application via live browser, simulator/device, or screenshots across
+  **first-run/empty** and **populated/active** states, interact with every
+  element, and report back.
   **Mandatory Full-Surface Coverage:** A full-system audit is NEVER complete if
-  it only inspects the internal dashboard. You MUST audit **every user-facing
+  it only inspects one view or admin panel. You MUST audit **every user-facing
   surface end-to-end**:
   1. **Internal / Admin / Operator surfaces** (dashboards, workspaces,
      lists/queues, detail views, creation flows, settings, account/admin
      controls, activity/audit logs)
-  2. **External / End-User surfaces** (public pages, embedded views,
-     modals/overlays, self-service portals, authenticated vs anonymous states,
-     **both desktop and mobile viewports**)
-  3. **Async & Outbound touchpoints** (emails, notifications, generated or
-     printable documents, empty/404/error states)
-  4. **Host / Platform integrations** (embedded modules, extensions, deep
-     links, host design-system and theme inheritance)
+  2. **External / End-User surfaces** (public web pages, native mobile screens,
+     embedded views, modals/sheets, self-service portals, authenticated vs
+     anonymous states, across **desktop and mobile form factors**)
+  3. **Async & Outbound touchpoints** (emails, push/in-app notifications,
+     generated or printable documents, empty/offline/error states)
+  4. **Host & OS / Platform integrations** (embedded modules, extensions, deep
+     links, native OS/platform conventions, and design-system or theme
+     inheritance)
 
 ## Core Principles
 
@@ -84,8 +86,9 @@ Inspect the rendered visual *before* reading fine print:
   the primary metric, decision, or action—or do secondary labels, chrome, or
   alerts steal focus?
 - **Layout & visual craft:** Are space, alignment, containment, typography,
-  contrast, and responsive bounds disciplined—free of clipping, awkward
-  overflow, unnecessary chrome, or visual clutter?
+  contrast, touch/pointer ergonomics, and viewport/safe-area bounds
+  disciplined—free of clipping, awkward overflow, unnecessary chrome, or visual
+  clutter?
 - **Visual honesty & native fit:** Do tones, weights, icons, and styling
   truthfully communicate meaning and harmonize seamlessly with the host
   platform's visual language?
@@ -116,8 +119,9 @@ Evaluate every screen, flow, and cross-screen relationship across all five:
 
 3. **Interaction Design, Affordance & Component Fitness**
    - Does every control fit the nature and cardinality of the choice—making
-     meaningful tradeoffs easy to compare, matching input ergonomics to the
-     underlying data type, and matching feedback weight to the action's
+     meaningful tradeoffs easy to compare, matching input and interaction
+     ergonomics (pointer, keyboard, or touch/gestures) to the underlying data
+     type and platform, and matching feedback weight to the action's
      significance?
    - Whenever a complex UI primitive (data visualization, rich/structured
      authoring, dataset filtering/searching, selecting existing entities,
