@@ -114,6 +114,14 @@ Identify the job and hand it to its canonical Shopify owner:
 - **Never place a form input inside an inline `s-stack` next to a button:**
   Polaris form controls fill their available inline size and push siblings onto
   the next line. Use `<s-grid gridTemplateColumns="1fr auto" gap="base" alignItems="end">`.
+- **Never place unslotted `<s-button>` elements inside `<s-button-group>`:**
+  `s-button-group` only renders buttons assigned to its named slots
+  (`slot="primary-action"` / `slot="secondary-actions"`); bare children render
+  invisibly.
+- **Never detach table filters into a floating bar outside the Index Table:**
+  mount search, filter, and tab controls inside the table/section's canonical
+  `slot="filters"` region with secondary/tertiary tab styling, and make full
+  table rows clickable for drill-downs rather than only a tiny title link.
 
 ---
 
@@ -282,6 +290,24 @@ if (!selected) return; // undefined means merchant cancelled
   `onInput`, `onChange`) work in JSX. Custom or non-bubbling events (`dismiss`,
   `droprejected`, `error`) must be attached directly to the element ref via
   `addEventListener` inside a `useEffect` with cleanup.
+- **Embedded iframe navigation & pre-hydration reload defense:** Clicking an
+  internal `<s-button href="/app/...">` or `<s-link href="/app/...">` inside
+  Shopify Admin's embedded iframe can trigger a full document navigation—dropping
+  `shop` and `host` query parameters and breaking App Bridge (`refused to connect`
+  or blank error screen)—especially if clicked before React hydrates. Defend in
+  two layers:
+  1. **Client SPA interception:** Intercept internal `/app/*` link clicks with
+     both `event.preventDefault()` and `event.stopPropagation()` and route via
+     the SPA router.
+  2. **Server pre-hydration recovery:** When an iframe document request
+     (`Sec-Fetch-Dest: iframe`) arrives missing `shop` or `host`, recover those
+     query params from the same-origin `Referer` header before auth redirects.
+- **Bundle hygiene & server/client isolation:** Keep server loaders, actions,
+  and SDK imports in dedicated `*-handlers.ts` / `*.server.ts` files so route UI
+  modules never pull server code into the browser bundle. Route-split heavy UI
+  dependencies (rich-text editors, charting libraries) so they load zero bytes
+  on Home/list views, and register them in Vite's `optimizeDeps.include` to
+  prevent dev-mode pre-bundling stalls.
 - **Localization resilience:** Externalize all visible strings and ensure
   layouts tolerate translations ~30% longer than English.
 - **Testing boundary:** Unit-test loaders, actions, validation, and payload
@@ -294,12 +320,13 @@ if (!selected) return; // undefined means merchant cancelled
 ## 9. Pre-Ship Checklist
 
 - [ ] Page matched to a published template (`Homepage`, `Index`, `Details`, `Settings`)
-- [ ] Every `s-*` element, attribute, and named slot verified against `custom-elements.json` / docs
+- [ ] Every `s-*` element, attribute, and named slot verified against `custom-elements.json` / docs (`s-button-group` children slotted, table filters in `slot="filters"`)
 - [ ] Every UI job delegated to its canonical owner (§3)
 - [ ] Back link lives in `slot="breadcrumb-actions"` (never on top-level nav pages)
 - [ ] `<form data-save-bar>` wraps `s-page` from outside (no competing body Save button)
 - [ ] Every mutation emits a `shopify.toast.show(...)` result and scopes `loading` to the clicked control
 - [ ] Resource selection uses `shopify.resourcePicker(...)` with GID persistence and `selectionIds`
+- [ ] Internal embedded `/app/*` links use SPA interception + server iframe `Referer` recovery for pre-hydration clicks
 - [ ] `inlineSize` fits content; spacing uses only `s-page` / `s-section` / `s-stack` / `s-grid`
-- [ ] Zero custom CSS mimicking Polaris and zero global CSS reset leaking into admin routes
+- [ ] Zero custom CSS mimicking Polaris, zero global CSS reset leaking into admin routes, and zero `.server` imports in client bundles
 - [ ] Server loaders/actions unit-tested and rendered UI visually verified in live Shopify Admin
